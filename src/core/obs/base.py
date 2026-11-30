@@ -26,6 +26,8 @@ class BaseObsBuilder(ABC):
         goal: np.ndarray,
         other_states: List[np.ndarray],
         obstacles: List[Obstacle],
+        **kwargs,
     ) -> np.ndarray:
         """Return float32 observation vector of length self.obs_dim()."""
         ...
+

@@ -1,0 +1,105 @@
+network:
+  type: mlp
+  hidden_sizes:
+  - 128
+  - 128
+  activation: tanh
+train:
+  timesteps: 1000000
+  num_envs: 16
+  envs_x_agents: null
+  share_policy: false
+  rollouts: 256
+  learning_rate: 5.0e-05
+  discount: 0.99
+  lambda_: 0.95
+  clip_ratio: 0.2
+  epochs: 3
+  mini_batches: 8
+  value_preprocessor: false
+  entropy_loss_scale: 0.01
+  kl_threshold: 0.01
+  min_lr: 1.0e-05
+  max_lr: 6.0e-05
+  seed: 42
+  checkpoint_interval: 50000
+approach:
+  type: reinforcement_learning
+env:
+  _name_: single_guide_unicycle2
+  world_size: 10.0
+  dt: 0.1
+  max_steps: 300
+  goal_radius: 0.25
+  terminate_on_collision: false
+  require_stop_at_goal: true
+  stop_speed: 0.2
+  use_guides: true
+  guide_k: 1
+  guide_delta: 0.2
+  reward:
+    reach: 20.0
+    collision: -20.0
+    step_penalty: -0.02
+    shaping_scale: 0.0
+    guide_progress: 20.0
+    cross_track_penalty: -0.0001
+    deadband_et: true
+    braking_penalty: -0.001
+    m_safe: 0.26
+    effort_penalty: -0.001
+    omega_penalty: -0.0001
+  obstacles:
+  - x: 5.0
+    'y': 5.0
+    angle: 0.0
+    shape:
+      type: circle
+      radius: 1.2
+  - x: 3.0
+    'y': 7.0
+    angle: 0.0
+    shape:
+      type: circle
+      radius: 0.8
+  - x: 7.0
+    'y': 3.0
+    angle: 0.0
+    shape:
+      type: circle
+      radius: 0.8
+  agents:
+  - id: agent_0
+    start:
+    - 1.0
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    goal:
+    - 9.0
+    - 9.0
+    - 0.785
+    - 0.0
+    - 0.0
+    robot: unicycle_v2
+shaping:
+  type: euclidean
+  gamma: 1.0
+obs:
+  type: guided
+  k_neighbors: 3
+  n_obstacles: 4
+  intent_tier: 2
+  deadband_et: false
+init:
+  type: fixed
+wandb:
+  enabled: false
+  project: kinodynamic-rl
+  entity: ${oc.env:WANDB_ENTITY,null}
+eval:
+  checkpoint: null
+  episodes: 1
+  gif_path: episode.gif
+  fps: 15

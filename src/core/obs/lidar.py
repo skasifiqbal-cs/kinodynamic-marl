@@ -36,6 +36,7 @@ class LidarObsBuilder(BaseObsBuilder):
         goal: np.ndarray,
         other_states: List[np.ndarray],
         obstacles: List[Obstacle],
+        **kwargs,
     ) -> np.ndarray:
         own = own_robot.obs_features(own_state).astype(np.float32)
         goal_feat = np.array(

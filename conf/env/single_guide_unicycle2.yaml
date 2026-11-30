@@ -1,0 +1,50 @@
+# @package env
+# Single robot with geometric guide navigating around obstacles (proposal §3.1, §6 Part 1.2).
+# Used to tune and fix cross-track error weight w_e (or deadband) under acceleration limits.
+_name_: single_guide_unicycle2
+
+world_size: 10.0
+dt: 0.1
+max_steps: 300
+goal_radius: 0.25
+terminate_on_collision: true
+require_stop_at_goal: true
+stop_speed: 0.2
+
+use_guides: true
+guide_k: 1            # single guide for Step 2
+guide_delta: 0.2
+
+reward:
+  reach: 20.0                 # wg
+  collision: -20.0            # wc
+  kinetic_collision: true     # scale collision penalty by (v/v_max)^2
+  step_penalty: -0.02         # -w_tau
+  shaping_scale: 0.0          # guide progress replaces artificial potential
+  guide_progress: 5.0         # ws
+  cross_track_penalty: -0.05   # -we
+  deadband_et: true          # if true, zero penalty for et < 0.13m
+  braking_penalty: -0.1       # -wb
+  m_safe: 0.26
+  effort_penalty: -0.001
+  omega_penalty: -0.01
+
+obstacles:
+  - x: 5.0
+    y: 5.0
+    angle: 0.0
+    shape: {type: circle, radius: 1.2}
+  - x: 3.0
+    y: 7.0
+    angle: 0.0
+    shape: {type: circle, radius: 0.8}
+  - x: 7.0
+    y: 3.0
+    angle: 0.0
+    shape: {type: circle, radius: 0.8}
+
+agents:
+  - id: agent_0
+    start: [1.0, 1.0, 0.0, 0.0, 0.0]
+    goal:  [9.0, 9.0, 0.785, 0.0, 0.0]
+    robot: unicycle_v2

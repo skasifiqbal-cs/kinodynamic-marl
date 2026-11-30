@@ -51,9 +51,12 @@ dt: 0.1              # dynobench unicycle2_v0 dt
 max_steps: 1300       # 130.0 s = 4x the 32.0 s bang-bang solo crossing of 15.0 m
 goal_radius: 0.2
 
+use_guides: false
+
 reward:
   reach: 50.0
-  collision: -2.0
+  collision: -20.0
+  kinetic_collision: true
   step_penalty: -0.01
   shaping_scale: 4.0
   effort_penalty: -0.002

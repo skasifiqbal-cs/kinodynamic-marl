@@ -1,0 +1,115 @@
+# @package env
+# 16-Robot Crossing with Static Obstacles (proposal §3.2, §3.3 zero-shot scaling)
+_name_: cluttered_cross_16_guide_unicycle2
+
+world_size: 17.0
+dt: 0.1
+max_steps: 1300
+goal_radius: 1.0
+
+use_guides: true
+guide_k: 3
+guide_delta: 0.2
+
+reward:
+  reach: 50.0
+  collision: -20.0
+  kinetic_collision: true
+  step_penalty: -0.01
+  shaping_scale: 0.0
+  guide_progress: 5.0
+  cross_track_penalty: -0.05
+  deadband_et: true
+  braking_penalty: -0.1
+  m_safe: 0.56
+  effort_penalty: -0.002
+  omega_penalty: -0.04
+
+omega_max_override: null
+terminate_on_collision: false
+require_stop_at_goal: true
+stop_speed: 0.4
+
+obstacles:
+  - x: 8.5
+    y: 3.14286
+    angle: 0.0
+    shape: {type: box, width: 1.0, length: 0.6}
+  - x: 8.5
+    y: 7.42857
+    angle: 0.0
+    shape: {type: box, width: 1.0, length: 0.6}
+  - x: 8.5
+    y: 11.7143
+    angle: 0.0
+    shape: {type: box, width: 1.0, length: 0.6}
+  - x: 8.5
+    y: 16.0
+    angle: 0.0
+    shape: {type: box, width: 1.0, length: 0.6}
+
+agents:
+  - id: agent_0
+    start: [1.0, 1.0, 0.0, 0.0, 0.0]
+    goal:  [16.0, 1.0, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_1
+    start: [16.0, 1.0, 3.14159, 0.0, 0.0]
+    goal:  [1.0, 1.0, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_2
+    start: [1.0, 3.14286, 0.0, 0.0, 0.0]
+    goal:  [16.0, 3.14286, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_3
+    start: [16.0, 3.14286, 3.14159, 0.0, 0.0]
+    goal:  [1.0, 3.14286, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_4
+    start: [1.0, 5.28571, 0.0, 0.0, 0.0]
+    goal:  [16.0, 5.28571, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_5
+    start: [16.0, 5.28571, 3.14159, 0.0, 0.0]
+    goal:  [1.0, 5.28571, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_6
+    start: [1.0, 7.42857, 0.0, 0.0, 0.0]
+    goal:  [16.0, 7.42857, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_7
+    start: [16.0, 7.42857, 3.14159, 0.0, 0.0]
+    goal:  [1.0, 7.42857, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_8
+    start: [1.0, 9.57143, 0.0, 0.0, 0.0]
+    goal:  [16.0, 9.57143, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_9
+    start: [16.0, 9.57143, 3.14159, 0.0, 0.0]
+    goal:  [1.0, 9.57143, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_10
+    start: [1.0, 11.7143, 0.0, 0.0, 0.0]
+    goal:  [16.0, 11.7143, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_11
+    start: [16.0, 11.7143, 3.14159, 0.0, 0.0]
+    goal:  [1.0, 11.7143, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_12
+    start: [1.0, 13.8571, 0.0, 0.0, 0.0]
+    goal:  [16.0, 13.8571, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_13
+    start: [16.0, 13.8571, 3.14159, 0.0, 0.0]
+    goal:  [1.0, 13.8571, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_14
+    start: [1.0, 16.0, 0.0, 0.0, 0.0]
+    goal:  [16.0, 16.0, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_15
+    start: [16.0, 16.0, 3.14159, 0.0, 0.0]
+    goal:  [1.0, 16.0, 3.14159, 0.0, 0.0]
+    robot: unicycle_db

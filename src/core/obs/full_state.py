@@ -55,6 +55,7 @@ class FullStateObsBuilder(BaseObsBuilder):
         goal: np.ndarray,
         other_states: List[np.ndarray],
         obstacles: List[Obstacle],
+        **kwargs,
     ) -> np.ndarray:
         x, y, theta = float(own_state[0]), float(own_state[1]), float(own_state[2])
         c, s = np.cos(theta), np.sin(theta)

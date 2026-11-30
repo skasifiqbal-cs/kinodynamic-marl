@@ -76,3 +76,8 @@ experiments/
 # not to the GitHub remote.
 paper/
 overleaf_cegar_trajopt/
+
+# Guide and scenario cache
+.cache/
+new_reward.pdf
+

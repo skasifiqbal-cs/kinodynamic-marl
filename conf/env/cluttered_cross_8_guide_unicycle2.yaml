@@ -1,0 +1,83 @@
+# @package env
+# 8-Robot Crossing with Static Obstacles (proposal §3.2, §3.3 zero-shot scaling)
+_name_: cluttered_cross_8_guide_unicycle2
+
+world_size: 17.0
+dt: 0.1
+max_steps: 1300
+goal_radius: 1.0
+
+use_guides: true
+guide_k: 3
+guide_delta: 0.2
+
+reward:
+  reach: 50.0
+  collision: -20.0
+  kinetic_collision: true
+  step_penalty: -0.01
+  shaping_scale: 0.0
+  guide_progress: 5.0
+  cross_track_penalty: -0.05
+  deadband_et: true
+  braking_penalty: -0.1
+  m_safe: 0.56
+  effort_penalty: -0.002
+  omega_penalty: -0.04
+
+omega_max_override: null
+terminate_on_collision: false
+require_stop_at_goal: true
+stop_speed: 0.4
+
+obstacles:
+  - x: 8.5
+    y: 2.5
+    angle: 0.0
+    shape: {type: box, width: 1.3, length: 1.3}
+  - x: 8.5
+    y: 6.5
+    angle: 0.0
+    shape: {type: box, width: 1.3, length: 1.3}
+  - x: 8.5
+    y: 10.5
+    angle: 0.0
+    shape: {type: box, width: 1.3, length: 1.3}
+  - x: 8.5
+    y: 14.4
+    angle: 0.0
+    shape: {type: box, width: 1.2, length: 1.2}
+
+agents:
+  - id: agent_0
+    start: [1.5, 2.5, 0.0, 0.0, 0.0]
+    goal:  [15.5, 2.5, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_1
+    start: [15.5, 2.5, 3.14159, 0.0, 0.0]
+    goal:  [1.5, 2.5, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_2
+    start: [1.5, 6.5, 0.0, 0.0, 0.0]
+    goal:  [15.5, 6.5, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_3
+    start: [15.5, 6.5, 3.14159, 0.0, 0.0]
+    goal:  [1.5, 6.5, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_4
+    start: [1.5, 10.5, 0.0, 0.0, 0.0]
+    goal:  [15.5, 10.5, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_5
+    start: [15.5, 10.5, 3.14159, 0.0, 0.0]
+    goal:  [1.5, 10.5, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_6
+    start: [1.5, 14.5, 0.0, 0.0, 0.0]
+    goal:  [15.5, 14.5, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_7
+    start: [15.5, 14.5, 3.14159, 0.0, 0.0]
+    goal:  [1.5, 14.5, 3.14159, 0.0, 0.0]
+    robot: unicycle_db

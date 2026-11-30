@@ -1,0 +1,8 @@
+# @package obs
+type: guided
+# Guided observation configuration (proposal §3.3, §4)
+# Fixed dimension d = 70 for ndyn=2, k_neighbors=3, n_obstacles=4
+k_neighbors: 3      # K nearest neighbors in observation
+n_obstacles: 4      # N_obs nearest obstacles in observation
+intent_tier: 2      # 1: sensing (pos/vel), 2: sensing (extrapolated lookaheads), 3: broadcast lookaheads
+deadband_et: false  # if true, zero penalty for cross-track error et < 0.13m, linear beyond
