@@ -1,0 +1,74 @@
+# @package env
+# 4-Way Orthogonal Intersection Plaza with Corner Buildings & Central Roundabout.
+# 4 second-order unicycles enter from W/E/S/N and cross around a central island.
+_name_: plaza_roundabout_4_unicycle2
+
+world_size: 17.0
+dt: 0.1
+max_steps: 1300
+goal_radius: 0.4
+
+use_guides: true
+guide_k: 3
+guide_delta: 0.2
+
+reward:
+  reach: 50.0
+  collision: -20.0
+  kinetic_collision: true
+  step_penalty: -0.01
+  shaping_scale: 0.0
+  guide_progress: 5.0
+  cross_track_penalty: -0.05
+  deadband_et: true
+  braking_penalty: -0.1
+  m_safe: 0.56
+  effort_penalty: -0.002
+  omega_penalty: -0.04
+
+omega_max_override: null
+terminate_on_collision: false
+require_stop_at_goal: true
+stop_speed: 0.4
+
+obstacles:
+  # Central roundabout island
+  - x: 8.5
+    y: 8.5
+    angle: 0.0
+    shape: {type: circle, radius: 1.2}
+  # 4 corner building blocks framing the cross-shaped street (x,y in [5.5, 11.5])
+  - x: 2.75
+    y: 2.75
+    angle: 0.0
+    shape: {type: box, width: 5.5, length: 5.5}
+  - x: 14.25
+    y: 2.75
+    angle: 0.0
+    shape: {type: box, width: 5.5, length: 5.5}
+  - x: 2.75
+    y: 14.25
+    angle: 0.0
+    shape: {type: box, width: 5.5, length: 5.5}
+  - x: 14.25
+    y: 14.25
+    angle: 0.0
+    shape: {type: box, width: 5.5, length: 5.5}
+
+agents:
+  - id: agent_0
+    start: [1.5, 8.5, 0.0, 0.0, 0.0]
+    goal:  [15.5, 8.5, 0.0, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_1
+    start: [15.5, 8.5, 3.14159, 0.0, 0.0]
+    goal:  [1.5, 8.5, 3.14159, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_2
+    start: [8.5, 1.5, 1.5708, 0.0, 0.0]
+    goal:  [8.5, 15.5, 1.5708, 0.0, 0.0]
+    robot: unicycle_db
+  - id: agent_3
+    start: [8.5, 15.5, -1.5708, 0.0, 0.0]
+    goal:  [8.5, 1.5, -1.5708, 0.0, 0.0]
+    robot: unicycle_db

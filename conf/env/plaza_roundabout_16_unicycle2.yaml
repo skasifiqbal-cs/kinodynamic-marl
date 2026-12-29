@@ -1,0 +1,60 @@
+# @package env
+# 16-Robot 4-Way Orthogonal Intersection Plaza with Corner Buildings & Central Roundabout.
+_name_: plaza_roundabout_16_unicycle2
+
+world_size: 17.0
+dt: 0.1
+max_steps: 1300
+goal_radius: 0.5
+
+use_guides: true
+guide_k: 3
+guide_delta: 0.2
+
+reward:
+  reach: 50.0
+  collision: -20.0
+  kinetic_collision: true
+  step_penalty: -0.01
+  shaping_scale: 0.0
+  guide_progress: 5.0
+  cross_track_penalty: -0.05
+  deadband_et: true
+  braking_penalty: -0.1
+  m_safe: 0.56
+  effort_penalty: -0.002
+  omega_penalty: -0.04
+
+omega_max_override: null
+terminate_on_collision: false
+require_stop_at_goal: true
+stop_speed: 0.4
+
+obstacles:
+  - {x: 8.5, y: 8.5, angle: 0.0, shape: {type: circle, radius: 1.2}}
+  - {x: 2.1, y: 2.1, angle: 0.0, shape: {type: box, width: 4.2, length: 4.2}}
+  - {x: 14.9, y: 2.1, angle: 0.0, shape: {type: box, width: 4.2, length: 4.2}}
+  - {x: 2.1, y: 14.9, angle: 0.0, shape: {type: box, width: 4.2, length: 4.2}}
+  - {x: 14.9, y: 14.9, angle: 0.0, shape: {type: box, width: 4.2, length: 4.2}}
+
+agents:
+  # West -> East (front wave x=3.4 -> 16.2; trailing wave x=0.8 -> 13.6)
+  - {id: agent_0,  start: [3.4, 7.6, 0.0, 0.0, 0.0],     goal: [16.2, 7.6, 0.0, 0.0, 0.0],     robot: unicycle_db}
+  - {id: agent_1,  start: [3.4, 6.0, 0.0, 0.0, 0.0],     goal: [16.2, 6.0, 0.0, 0.0, 0.0],     robot: unicycle_db}
+  - {id: agent_2,  start: [0.8, 7.6, 0.0, 0.0, 0.0],     goal: [13.6, 7.6, 0.0, 0.0, 0.0],     robot: unicycle_db}
+  - {id: agent_3,  start: [0.8, 6.0, 0.0, 0.0, 0.0],     goal: [13.6, 6.0, 0.0, 0.0, 0.0],     robot: unicycle_db}
+  # East -> West
+  - {id: agent_4,  start: [13.6, 9.4, 3.14159, 0.0, 0.0], goal: [0.8, 9.4, 3.14159, 0.0, 0.0], robot: unicycle_db}
+  - {id: agent_5,  start: [13.6, 11.0, 3.14159, 0.0, 0.0], goal: [0.8, 11.0, 3.14159, 0.0, 0.0], robot: unicycle_db}
+  - {id: agent_6,  start: [16.2, 9.4, 3.14159, 0.0, 0.0], goal: [3.4, 9.4, 3.14159, 0.0, 0.0], robot: unicycle_db}
+  - {id: agent_7,  start: [16.2, 11.0, 3.14159, 0.0, 0.0], goal: [3.4, 11.0, 3.14159, 0.0, 0.0], robot: unicycle_db}
+  # South -> North
+  - {id: agent_8,  start: [9.4, 3.4, 1.5708, 0.0, 0.0],  goal: [9.4, 16.2, 1.5708, 0.0, 0.0],  robot: unicycle_db}
+  - {id: agent_9,  start: [11.0, 3.4, 1.5708, 0.0, 0.0], goal: [11.0, 16.2, 1.5708, 0.0, 0.0], robot: unicycle_db}
+  - {id: agent_10, start: [9.4, 0.8, 1.5708, 0.0, 0.0],  goal: [9.4, 13.6, 1.5708, 0.0, 0.0],  robot: unicycle_db}
+  - {id: agent_11, start: [11.0, 0.8, 1.5708, 0.0, 0.0], goal: [11.0, 13.6, 1.5708, 0.0, 0.0], robot: unicycle_db}
+  # North -> South
+  - {id: agent_12, start: [7.6, 13.6, -1.5708, 0.0, 0.0], goal: [7.6, 0.8, -1.5708, 0.0, 0.0], robot: unicycle_db}
+  - {id: agent_13, start: [6.0, 13.6, -1.5708, 0.0, 0.0], goal: [6.0, 0.8, -1.5708, 0.0, 0.0], robot: unicycle_db}
+  - {id: agent_14, start: [7.6, 16.2, -1.5708, 0.0, 0.0], goal: [7.6, 3.4, -1.5708, 0.0, 0.0], robot: unicycle_db}
+  - {id: agent_15, start: [6.0, 16.2, -1.5708, 0.0, 0.0], goal: [6.0, 3.4, -1.5708, 0.0, 0.0], robot: unicycle_db}
